@@ -1,18 +1,18 @@
 # terraform.tfvars.example
 # ─────────────────────────────────────────────────────────
-# Copy to terraform.tfvars and fill in. NEVER commit terraform.tfvars.
+# Copy to terraform.tfvars and fill in. Nothing in here is a secret any
+# more, but terraform.tfvars stays gitignored because it identifies your
+# subscription.
 # ─────────────────────────────────────────────────────────
 
-subscription_id = "YOUR_AZURE_SUBSCRIPTION_ID"   # required by the azurerm v4 provider
+subscription_id = "YOUR_AZURE_SUBSCRIPTION_ID"
 
-# Storage account, Key Vault and Cosmos DB names are GLOBALLY unique across
-# Azure. Change this from the default or `terraform apply` will fail with
-# "name already taken".
+# Storage account and Cosmos DB names are GLOBALLY unique across Azure.
 prefix   = "llmpipeline"
 location = "eastus2"
 
-# From: Azure Portal -> Azure OpenAI -> Keys and Endpoints.
-# This config does not provision the OpenAI resource itself; it stores these
-# in Key Vault so the function can read them at runtime.
-openai_endpoint = "https://YOUR_OPENAI_RESOURCE.openai.azure.com/"
-openai_api_key  = "YOUR_OPENAI_API_KEY_HERE"
+# The existing Azure OpenAI account. Get the ID with:
+#   az cognitiveservices account show -n <name> -g <rg> --query id -o tsv
+openai_resource_id = "/subscriptions/YOUR_SUB/resourceGroups/YOUR_RG/providers/Microsoft.CognitiveServices/accounts/YOUR_OPENAI"
+openai_endpoint    = "https://YOUR_OPENAI_RESOURCE.openai.azure.com/"
+openai_deployment  = "gpt-4o"

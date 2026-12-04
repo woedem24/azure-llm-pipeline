@@ -4,6 +4,14 @@
     "id": "Microsoft.Azure.Functions.ExtensionBundle",
     "version": "[4.*, 5.0.0)"
   },
+  "extensions": {
+    "queues": {
+      "messageEncoding": "none",
+      "maxDequeueCount": 3,
+      "visibilityTimeout": "00:00:30",
+      "batchSize": 4
+    }
+  },
   "logging": {
     "applicationInsights": {
       "samplingSettings": {
@@ -17,11 +25,5 @@
       "Function": "Information",
       "Host.Aggregator": "Trace"
     }
-  },
-  "retry": {
-    "strategy": "exponentialBackoff",
-    "maxRetryCount": 3,
-    "minimumInterval": "00:00:05",
-    "maximumInterval": "00:02:00"
   }
 }

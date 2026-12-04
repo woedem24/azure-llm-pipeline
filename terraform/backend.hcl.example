@@ -1,0 +1,18 @@
+# backend.hcl.example — copy to backend.hcl, then:
+#   terraform init -backend-config=backend.hcl
+#
+# One-time setup of the state account (Entra ID auth, no keys):
+#   az group create -n tfstate-rg -l eastus2
+#   az storage account create -n <unique> -g tfstate-rg --sku Standard_LRS \
+#     --allow-shared-key-access false --min-tls-version TLS1_2
+#   az storage account blob-service-properties update --account-name <unique> \
+#     --enable-versioning true --enable-delete-retention true --delete-retention-days 14
+#   az role assignment create --role "Storage Blob Data Contributor" \
+#     --assignee $(az ad signed-in-user show --query id -o tsv) \
+#     --scope $(az storage account show -n <unique> --query id -o tsv)
+#   az storage container create -n tfstate --account-name <unique> --auth-mode login
+
+resource_group_name  = "tfstate-rg"
+storage_account_name = "<unique>"
+container_name       = "tfstate"
+key                  = "llm-pipeline.tfstate"

@@ -1,0 +1,29 @@
+# Checkov runs on every PR (see .github/workflows/ci.yml). Each skip below is
+# a deliberate trade-off for a low-cost, single-region demo, not an oversight.
+framework:
+  - terraform
+directory:
+  - terraform
+compact: true
+quiet: true
+skip-check:
+  # False positive: checkov reads the azurerm v3 attribute name
+  # (local_authentication_disabled); v4 uses local_authentication_enabled = false.
+  - CKV_AZURE_140
+  # Network isolation (private endpoints, disabled public access, IP rules).
+  # Needs VNet integration and private DNS; scoped to the hub-and-spoke project.
+  - CKV_AZURE_59
+  - CKV_AZURE_101
+  - CKV_AZURE_99
+  - CKV2_AZURE_33
+  # Customer-managed keys. Platform-managed encryption at rest is on by default.
+  - CKV_AZURE_100
+  - CKV2_AZURE_1
+  # Zone/geo redundancy and minimum instances. Demo runs in one region, scales to zero.
+  - CKV_AZURE_206
+  - CKV_AZURE_225
+  - CKV_AZURE_212
+  # Classic storage analytics logging. Replace with diagnostic settings to Log
+  # Analytics if this moves beyond a demo.
+  - CKV_AZURE_33
+  - CKV2_AZURE_21
